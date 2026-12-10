@@ -16,9 +16,9 @@ contains `bash`, `zsh`, `grep`, `less`, `find`, GNU coreutils, and `ninja`.
 **editor.zip**  
 contains `vim`, `nano`, and `emacs`.  
 **x86_64-gcc.zip**  
-contains the `gcc-14.1` and `binutils-2.42` tools targeting (x86-64-linux-cosmo).  
+contains the `gcc-16.2` and `binutils-2.47` tools targeting (x86-64-linux-cosmo).  
 **aarch64-gcc.zip**  
-contains the `gcc-14.1` and `binutils-2.42` tools targeting (aarch64-linux-cosmo).  
+contains the `gcc-16.2` and `binutils-2.47` tools targeting (aarch64-linux-cosmo).  
 **lang.zip**  
 contains languages [`janet`](https://janet-lang.org/), [`lua`](https://www.lua.org/), [`php`](https://www.php.net/), and Python 3.12.
 

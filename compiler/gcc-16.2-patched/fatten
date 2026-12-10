@@ -27,13 +27,13 @@ bin/$FULL_TARGET-gcc
 bin/$FULL_TARGET-gcc-ar
 bin/$FULL_TARGET-gcc-nm
 bin/$FULL_TARGET-gcc-ranlib
-libexec/gcc/$FULL_TARGET/14.1.0/cc1
-libexec/gcc/$FULL_TARGET/14.1.0/cc1plus
-libexec/gcc/$FULL_TARGET/14.1.0/collect2
+libexec/gcc/$FULL_TARGET/16.2.0/cc1
+libexec/gcc/$FULL_TARGET/16.2.0/cc1plus
+libexec/gcc/$FULL_TARGET/16.2.0/collect2
 "
 
 mkdir -p "$RESULTS"/bin
-mkdir -p "$RESULTS"/libexec/gcc/"$FULL_TARGET"/14.1.0/install-tools
+mkdir -p "$RESULTS"/libexec/gcc/"$FULL_TARGET"/16.2.0/install-tools
 
 for EXE in $FILELIST; do
     apelinkpls "$RESULTS"/"$EXE".com\
