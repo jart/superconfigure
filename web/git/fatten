@@ -43,7 +43,7 @@ libexec/git-core/git-http-push
 for EXE in $BINLIST; do
     apelinkpls "$RESULTS"/"$EXE".com "$COSMOS_X86_64"/"$EXE" "$COSMOS_AARCH64"/"$EXE"
     cd "$COSMOS_X86_64"
-    zip -qr "$RESULTS"/"$EXE".com share/ssl
+    zip -qr "$RESULTS"/"$EXE".com share/ssl share/git-core/templates
 done
 
 # these are in /bin but symlinked to git
