@@ -49,3 +49,33 @@
  		    | -uclibc*- )
  		# These are just libc implementations, not actual OSes, and thus
  		# require a kernel.
+--- binutils-2.47/bfd/libbfd.c
++++ binutils-2.47/bfd/libbfd.c
+@@ -1465,7 +1465,14 @@
+ static void
+ bfd_init_pagesize (void)
+ {
++#if defined(__COSMOPOLITAN__) && defined(_SC_GRANSIZE)
++  /* Cosmopolitan on Windows requires that file offsets passed to mmap()
++     be aligned to the 64kb allocation granularity, which is larger than
++     the page size.  */
++  _bfd_pagesize = sysconf (_SC_GRANSIZE);
++#else
+   _bfd_pagesize = getpagesize ();
++#endif
+   if (_bfd_pagesize == 0)
+     abort ();
+   _bfd_pagesize_m1 = _bfd_pagesize - 1;
+--- binutils-2.47/bfd/elf.c
++++ binutils-2.47/bfd/elf.c
+@@ -14188,6 +14188,10 @@
+ 	  elf_section_data (sec)->contents_size = 0;
+ 	  return;
+ 	}
++      /* mmap() failed and CONTENTS was malloced instead.  Clear
++	 mmapped_p, otherwise elf_mmap_section_contents() will abort
++	 the next time the contents of this section are requested.  */
++      sec->mmapped_p = 0;
+     }
+ #endif
+ 
